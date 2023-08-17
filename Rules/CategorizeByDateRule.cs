@@ -1,7 +1,3 @@
-using System.Drawing;
-using System.Drawing.Imaging;
-using System.Text;
-using System.Text.RegularExpressions;
 using Starchive.Logging;
 
 namespace Starchive.Rules;
@@ -19,12 +15,11 @@ public class CategorizeByDateRule : BaseStarchiveRule, IStarchiveRule
 
     public void Run()
     {
-        var dirInfo = new DirectoryInfo(this.input.Dir);
-        var files = dirInfo.GetFiles();
+        var files = this.GetMediaFiles();
         foreach (var file in files)
         {
             DateTime dateCreated;
-            if (fileDatePattern.IsMatch(file.Name))
+            if (fileDateTimePattern.IsMatch(file.Name))
             {
                 log.Trace($"Categorizing {file.Name} by the date in its filename");
                 dateCreated = GetFileDateFromFileName(file);

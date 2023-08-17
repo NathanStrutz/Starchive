@@ -13,7 +13,8 @@ public abstract class BaseStarchiveRule
         this.input = input;
     }
 
-    protected Regex fileDatePattern = new Regex("^(?<year>20\\d\\d)(?<month>[01]\\d)(?<day>[0123]\\d)_(?<hour>\\d\\d)(?<minute>\\d\\d)(?<second>\\d\\d)");
+    protected Regex fileDatePattern = new Regex("^(?<year>20\\d\\d)(?<month>[01]\\d)(?<day>[0123]\\d)[_-]");
+    protected Regex fileDateTimePattern = new Regex("^(?<year>20\\d\\d)(?<month>[01]\\d)(?<day>[0123]\\d)_(?<hour>\\d\\d)(?<minute>\\d\\d)(?<second>\\d\\d)");
 
 
     /// <summary>
@@ -64,19 +65,34 @@ public abstract class BaseStarchiveRule
     /// <summary>
     /// Parses DateTime info from the file's name
     /// </summary>
-    /// <param name="file">FileInfo whose name matches `fileDatePattern`</param>
+    /// <param name="file">FileInfo whose name matches `fileDateTimePattern` or `fileDatePattern`</param>
     /// <returns>The DateTime from the file, assuming the camera had it correct</returns>
     protected DateTime GetFileDateFromFileName(FileInfo file)
     {
-        var fileDateParts = fileDatePattern.Match(file.Name);
-        return new DateTime(
-            Int32.Parse(fileDateParts.Groups["year"].Value),
-            Int32.Parse(fileDateParts.Groups["month"].Value),
-            Int32.Parse(fileDateParts.Groups["day"].Value),
-            Int32.Parse(fileDateParts.Groups["hour"].Value),
-            Int32.Parse(fileDateParts.Groups["minute"].Value),
-            Int32.Parse(fileDateParts.Groups["second"].Value)
-        );
+        var fileDateParts = fileDateTimePattern.Match(file.Name);
+        if (fileDateParts.Success)
+        {
+            return new DateTime(
+                Int32.Parse(fileDateParts.Groups["year"].Value),
+                Int32.Parse(fileDateParts.Groups["month"].Value),
+                Int32.Parse(fileDateParts.Groups["day"].Value),
+                Int32.Parse(fileDateParts.Groups["hour"].Value),
+                Int32.Parse(fileDateParts.Groups["minute"].Value),
+                Int32.Parse(fileDateParts.Groups["second"].Value)
+            );
+        }
+
+        fileDateParts = fileDatePattern.Match(file.Name);
+        if (fileDateParts.Success)
+        {
+            return new DateTime(
+                Int32.Parse(fileDateParts.Groups["year"].Value),
+                Int32.Parse(fileDateParts.Groups["month"].Value),
+                Int32.Parse(fileDateParts.Groups["day"].Value)
+            );
+        }
+
+        return DateTime.MinValue;
     }
 
     /// <summary>

@@ -20,6 +20,10 @@ public class Logger
 
     private void Add(LogLevel messageLevel, string message)
     {
+        if (String.IsNullOrWhiteSpace(message))
+        {
+            return;
+        }
         if (logToFile)
         {
             try
@@ -31,13 +35,13 @@ public class Logger
                     // writer.WriteLine($"{messageLevel.ToString().PadLeft(40)}{DateTime.Now.ToString("o").PadLeft(40)}");
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
             }
         }
 
         if (!(messageLevel >= logLevel)) { return; }
-        Console.WriteLine($"{messageLevel.ToString().PadRight(5)}\t{message}");
+        Console.WriteLine($"{message}");
     }
 
 }

@@ -3,10 +3,10 @@ using Starchive.Rules;
 
 namespace Starchive.RuleRunners;
 
-public class DefaultRuleRunner : IRuleRunner
+public class FullServiceRuleRunner : IRuleRunner
 {
     Logger log;
-    public DefaultRuleRunner(Logger log)
+    public FullServiceRuleRunner(Logger log)
     {
         this.log = log;
     }
@@ -15,6 +15,9 @@ public class DefaultRuleRunner : IRuleRunner
     {
         var heicRule = new ConvertHeicRule(input, log);
         heicRule.Run();
+
+        var dateNameRule = new DateNameRule(input, log);
+        dateNameRule.Run();
 
         var categorizeByDateRule = new CategorizeByDateRule(input, log);
         categorizeByDateRule.Run();

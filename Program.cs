@@ -13,12 +13,11 @@ internal class Program
 
         switch (input.ProgramAction)
         {
-            case ProgramAction.Help:
-                new Help().Display();
+            case ProgramAction.Info:
+                new Help().DisplayInfo();
                 break;
-
-            case ProgramAction.VideoConversion:
-                new StarchiveApplication(input, log).Run();
+            case ProgramAction.Help:
+                new Help().DisplayHelp();
                 break;
 
             default:

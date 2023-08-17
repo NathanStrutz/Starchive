@@ -16,24 +16,16 @@ internal class StarchiveApplication
 
     public void Run()
     {
-
         log.Trace($"Running with {input.ProgramAction} rules");
-        IRuleRunner ruleRunner;
-        switch (input.ProgramAction)
+        IRuleRunner ruleRunner = input.ProgramAction switch
         {
-            case ProgramAction.Default:
-                ruleRunner = new DefaultRuleRunner(log);
-                break;
+            ProgramAction.FullService => new FullServiceRuleRunner(log),
+            ProgramAction.DateName => new DateNameRuleRunner(log),
+            ProgramAction.Heic => new ConvertHeicRuleRunner(log),
+            ProgramAction.VideoConversion => new VideoConversionRuleRunner(log),
+            _ => throw new Exception("Program action unknown")
+        };
 
-            case ProgramAction.VideoConversion:
-                throw new NotImplementedException("Video conversion not yet implemented");
-                break;
-
-            default:
-                throw new Exception();
-                break;
-        }
         ruleRunner.Run(input);
-
     }
 }

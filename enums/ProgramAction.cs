@@ -2,7 +2,10 @@ namespace Starchive;
 
 public enum ProgramAction
 {
-    Default,
+    Info,
     Help,
-    VideoConversion
+    VideoConversion,
+    DateName,
+    Heic,
+    FullService
 }

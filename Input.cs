@@ -27,54 +27,51 @@ public class Input
 
     private void parseArgs(string[] args)
     {
-        var argList = new List<string>(args);
-
-        while (argList.Count > 0)
+        foreach (string arg in args)
         {
-            string arg = argList.First();
-
             if (arg.ToLower().Equals("starchive"))
             {
                 // as in "dotnet run Starchive"
-                argList.RemoveAt(0);
                 continue;
             }
 
-            string maybeProgramAction = arg.ToLower();
-            if (Enum.IsDefined(typeof(ProgramAction), arg))
+            // Try to see if this arg could be a ProgramAction
+            if (this.ProgramAction == default(ProgramAction))
             {
-                this.ProgramAction = ProgramAction.Help;
-                argList.RemoveAt(0);
-                continue;
-            }
-            else if (maybeProgramAction == "help" || maybeProgramAction == "-h" || maybeProgramAction == "--help")
-            {
-                ProgramAction = ProgramAction.Help;
-                argList.RemoveAt(0);
-                continue;
-            }
-            else if (maybeProgramAction == "videoconversion" || maybeProgramAction == "video")
-            {
-                ProgramAction = ProgramAction.VideoConversion;
-                argList.RemoveAt(0);
-                continue;
-            }
-            else if (maybeProgramAction == "default" || maybeProgramAction == "normal")
-            {
-                ProgramAction = ProgramAction.Default;
-                argList.RemoveAt(0);
-                continue;
+                string maybeProgramAction = arg.ToLower();
+
+                ProgramAction newAction;
+                newAction = maybeProgramAction switch
+                {
+                    "-h" or "--help" => ProgramAction.Help,
+                    "video" or "videoconversion" => ProgramAction.VideoConversion,
+                    "heic" or "heck" or "format" => ProgramAction.Heic,
+                    "datename" or "datenames" or "rename" or "namedate" => ProgramAction.DateName,
+                    "full" or "all" => ProgramAction.FullService,
+                    _ => ProgramAction.Info
+                };
+                if (newAction != ProgramAction.Info)
+                {
+                    this.ProgramAction = newAction;
+                    continue;
+                } // Otherwise this is something else
             }
 
+            // Set the directory, if given, including relative paths
             if (Directory.Exists(arg))
             {
                 this.Dir = Path.GetFullPath(arg);
-                argList.RemoveAt(0);
+                continue;
+            }
+
+            // Test mode (write log but don't change any files)
+            if (arg.ToLower() == "-test")
+            {
+                this.MakeChanges = false;
                 continue;
             }
 
             Console.WriteLine($"Unknown argument: \"{arg}\"");
-            argList.RemoveAt(0);
         }
     }
 
