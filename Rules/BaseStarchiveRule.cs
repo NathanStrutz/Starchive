@@ -100,17 +100,25 @@ public abstract class BaseStarchiveRule
     /// </summary>
     /// <param name="file"></param>
     /// <returns>The file date, if found</returns>
+    /// <exception cref="System.ArgumentException">No such attribute</exception>
     protected DateTime GetFileDateFromExif(FileInfo file)
     {
-        using (FileStream fs = new FileStream(file.FullName, FileMode.Open, FileAccess.Read))
+        try
         {
-            using (Image myImage = Image.FromStream(fs, false, false))
+            using (FileStream fs = new FileStream(file.FullName, FileMode.Open, FileAccess.Read))
             {
-                Regex r = new Regex(":");
-                PropertyItem? propItem = myImage.GetPropertyItem(36867);
-                string dateTaken = r.Replace(Encoding.UTF8.GetString(propItem.Value), "-", 2);
-                return DateTime.Parse(dateTaken);
+                using (Image myImage = Image.FromStream(fs, false, false))
+                {
+                    Regex r = new Regex(":");
+                    PropertyItem? propItem = myImage.GetPropertyItem(36867);
+                    string dateTaken = r.Replace(Encoding.UTF8.GetString(propItem.Value), "-", 2);
+                    return DateTime.Parse(dateTaken);
+                }
             }
+        }
+        catch
+        {
+            return DateTime.MinValue;
         }
     }
 
