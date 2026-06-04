@@ -47,6 +47,7 @@ public class Input
                     "video" or "videoconversion" => ProgramAction.VideoConversion,
                     "heic" or "heck" or "format" => ProgramAction.Heic,
                     "datename" or "datenames" or "rename" or "namedate" => ProgramAction.DateName,
+                    "categorize" or "cats" => ProgramAction.Categorize,
                     "full" or "all" => ProgramAction.FullService,
                     _ => ProgramAction.Info
                 };

@@ -7,5 +7,6 @@ public enum ProgramAction
     VideoConversion,
     DateName,
     Heic,
-    FullService
+    FullService,
+    Categorize
 }

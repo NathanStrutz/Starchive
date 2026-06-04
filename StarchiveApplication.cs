@@ -23,6 +23,7 @@ internal class StarchiveApplication
             ProgramAction.DateName => new DateNameRuleRunner(log),
             ProgramAction.Heic => new ConvertHeicRuleRunner(log),
             ProgramAction.VideoConversion => new VideoConversionRuleRunner(log),
+            ProgramAction.Categorize => new DateCategorizationRuleRunner(log),
             _ => throw new Exception("Program action unknown")
         };
 
