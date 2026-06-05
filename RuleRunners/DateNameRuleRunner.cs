@@ -3,14 +3,8 @@ using Starchive.Rules;
 
 namespace Starchive.RuleRunners;
 
-public class DateNameRuleRunner : IRuleRunner
+public class DateNameRuleRunner(Logger log) : IRuleRunner
 {
-    Logger log;
-    public DateNameRuleRunner(Logger log)
-    {
-        this.log = log;
-    }
-
     public void Run(Input input)
     {
         var dateNameRule = new DateNameRule(input, log);

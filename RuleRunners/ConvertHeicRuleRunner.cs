@@ -3,14 +3,8 @@ using Starchive.Rules;
 
 namespace Starchive.RuleRunners;
 
-public class ConvertHeicRuleRunner : IRuleRunner
+public class ConvertHeicRuleRunner(Logger log) : IRuleRunner
 {
-    Logger log;
-    public ConvertHeicRuleRunner(Logger log)
-    {
-        this.log = log;
-    }
-
     public void Run(Input input)
     {
         var convertHeicRule = new ConvertHeicRule(input, log);

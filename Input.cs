@@ -47,7 +47,8 @@ public class Input
                     "video" or "videoconversion" => ProgramAction.VideoConversion,
                     "heic" or "heck" or "format" => ProgramAction.Heic,
                     "datename" or "datenames" or "rename" or "namedate" => ProgramAction.DateName,
-                    "categorize" or "cats" => ProgramAction.Categorize,
+                    "categorize" or "cats" or "datefolders" or "months" => ProgramAction.YearMonthFolder,
+                    "yearfolder" or "yearfolders" or "years" => ProgramAction.YearFolder,
                     "full" or "all" => ProgramAction.FullService,
                     _ => ProgramAction.Info
                 };

@@ -8,5 +8,6 @@ public enum ProgramAction
     DateName,
     Heic,
     FullService,
-    Categorize
+    YearFolder,
+    YearMonthFolder
 }

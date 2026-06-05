@@ -2,12 +2,12 @@ using Starchive.Logging;
 
 namespace Starchive.Rules;
 
-public class CategorizeByDateRule : BaseStarchiveRule, IStarchiveRule
+public class CategorizeIntoMonthsRule : BaseStarchiveRule, IStarchiveRule
 {
     private Input input;
     private Logger log;
 
-    public CategorizeByDateRule(Input input, Logger log) : base(input)
+    public CategorizeIntoMonthsRule(Input input, Logger log) : base(input)
     {
         this.input = input;
         this.log = log;
