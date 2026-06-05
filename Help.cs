@@ -5,7 +5,9 @@ internal class Help
     internal void DisplayInfo()
     {
         Console.WriteLine("""
-                        -= Starchive =-
+
+                        -= Basic Usage =-
+
              Command-line switches
                -h, --help            Help content
                -test                 Test mode, won't change files, output logged
@@ -16,8 +18,8 @@ internal class Help
                yearfolder, years     Move files into year/ subfolders
                heic, heck, format    Convert stupid HEIC images to jpeg
                video                 Convert some video files
+               livephoto, live       Remove Live Photo matching video files
                full                  Do everything!
-
             """);
     }
     internal void DisplayHelp()
@@ -35,6 +37,7 @@ internal class Help
                yearfolder, years     Move files into year/ subfolders (relatvie)
                heic, heck, format    Convert stupid HEIC images to jpeg
                video                 Convert some video files
+               livephoto, live       Remove video files from matching Live Photo images
                full                  Do everything!
                 - Convert HEIC files to JPEG
                 - Distribute into Year/Month subfolders

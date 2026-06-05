@@ -43,7 +43,7 @@ public class Input
                 ProgramAction newAction;
                 newAction = maybeProgramAction switch
                 {
-                    "-h" or "--help" => ProgramAction.Help,
+                    "-h" or "--help" or "help" => ProgramAction.Help,
                     "video" or "videoconversion" => ProgramAction.VideoConversion,
                     "heic" or "heck" or "format" => ProgramAction.Heic,
                     "datename" or "datenames" or "rename" or "namedate" => ProgramAction.DateName,

@@ -6,7 +6,11 @@ internal class Program
     {
         var log = new Starchive.Logging.Logger();
 
-        log.Info("------ 🌟⭐ STARCHIVE ⭐🌟 ------");
+        // literally no terminals will render emojis
+        log.Info("""
+
+            ------ 🌟⭐ STARCHIVE ⭐🌟 ------
+            """);
         var input = new Input(args);
 
         log.Debug(input.ToString());
@@ -24,7 +28,10 @@ internal class Program
                 new StarchiveApplication(input, log).Run();
                 break;
         }
-        log.Info("------ ⭐🌟 STARCHIVE OUT 🌟⭐ ------");
+        log.Info("""
+
+            ------ ⭐🌟 STARCHIVE OUT 🌟⭐ ------
+            """);
 
     }
 
