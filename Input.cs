@@ -49,6 +49,8 @@ public class Input
                     "datename" or "datenames" or "rename" or "namedate" => ProgramAction.DateName,
                     "categorize" or "cats" or "datefolders" or "months" => ProgramAction.YearMonthFolder,
                     "yearfolder" or "yearfolders" or "years" => ProgramAction.YearFolder,
+                    "livephoto" or "live" => ProgramAction.LivePhoto,
+                    "duplicates" or "dupes" => ProgramAction.Duplicates,
                     "full" or "all" => ProgramAction.FullService,
                     _ => ProgramAction.Info
                 };
@@ -88,4 +90,3 @@ public class Input
 ";
     }
 }
-

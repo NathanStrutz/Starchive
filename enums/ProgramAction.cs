@@ -9,5 +9,7 @@ public enum ProgramAction
     Heic,
     FullService,
     YearFolder,
-    YearMonthFolder
+    YearMonthFolder,
+    LivePhoto,
+    Duplicates
 }
