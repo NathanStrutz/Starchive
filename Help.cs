@@ -5,9 +5,7 @@ internal class Help
     internal void DisplayInfo()
     {
         Console.WriteLine("""
-
-                        -= Basic Usage =-
-
+            -= Basic Usage =-
              Command-line switches
                -h, --help            Help content
                -test                 Test mode, won't change files, output logged
